@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F5;
+    color: #1C1917;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #FAF8F5;
+    color: #1C1917;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: 'Lora', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  .editorial-card {
+    @apply bg-surface border border-border-warm rounded-xl shadow-subtle transition-colors duration-200;
+  }
+
+  .editorial-badge-deodar {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-deodar/10 text-deodar border border-deodar/20 px-3 py-1 text-xs font-medium;
+  }
+
+  .editorial-badge-saffron {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-saffron-soft text-saffron border border-saffron/20 px-3 py-1 text-xs font-medium;
+  }
+}
+
+/* Dedicated 1-page A4 print layout for the Kainchi Dham Pilgrim Checklist */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #1C1917 !important;
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFFFFF !important;
+    page-break-inside: avoid;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
