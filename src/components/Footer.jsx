@@ -27,7 +27,7 @@ export default function Footer() {
               essentials inspired by Himalayan stillness, natural materials, and quiet faith.
             </p>
 
-            <div className="pt-1 flex items-center gap-5 text-xs uppercase tracking-[0.16em] text-ivory/70">
+            <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs uppercase tracking-[0.16em] text-ivory/70">
               <a
                 href="https://instagram.com"
                 target="_blank"

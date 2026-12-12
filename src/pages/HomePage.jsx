@@ -55,8 +55,10 @@ export default function HomePage() {
             <p className="text-[11px] uppercase tracking-[0.26em] text-ivory/80 mb-5">
               Himalayan Devotional Heritage • Independent Craft House
             </p>
-            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[68px] font-medium text-white leading-[1.08] tracking-tight">
-              Devotion, Carried With You.
+            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[64px] font-medium text-white leading-[1.08] tracking-tight">
+              Devotion,
+              <br />
+              Carried With You.
             </h1>
             <p className="mt-6 text-base sm:text-lg text-ivory/90 max-w-xl leading-relaxed font-light">
               Discover meaningful devotional essentials inspired by the spiritual heritage of
