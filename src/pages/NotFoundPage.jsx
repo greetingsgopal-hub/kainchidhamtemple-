@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Compass } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import PageMeta from '../components/PageMeta';
 
 export default function NotFoundPage() {
@@ -7,27 +7,25 @@ export default function NotFoundPage() {
     <>
       <PageMeta
         title="Page Not Found"
-        description="The requested page could not be found on Kainchi Dham Pilgrim Guide."
+        description="The requested page could not be found on Kainchi Dham."
         path="/404"
       />
-      <section className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
-        <div className="w-12 h-12 rounded-xl bg-saffron-soft border border-saffron/20 flex items-center justify-center text-saffron mx-auto mb-5">
-          <Compass className="w-6 h-6" aria-hidden="true" />
-        </div>
-        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">
-          This path leads outside the valley
+      <section className="max-w-2xl mx-auto px-4 py-28 text-center">
+        <p className="eyebrow">404</p>
+        <h1 className="font-serif text-4xl sm:text-5xl text-earth mt-3">
+          This page could not be found
         </h1>
-        <p className="mt-3 text-base text-muted leading-relaxed">
-          The page you are looking for may have moved. Return to our pilgrim home page to explore
-          Kainchi Dham timings, routes, and stay guides.
+        <p className="mt-4 text-sm sm:text-base text-earth-muted leading-relaxed">
+          The item or essay you are looking for may have moved. Return home to browse our curated
+          devotional collections.
         </p>
-        <div className="mt-8">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-saffron text-white text-sm font-medium hover:bg-saffron/90 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Return to Pilgrim Home</span>
+        <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Link to="/" className="btn-primary">
+            <ArrowLeft className="w-4 h-4" />
+            <span>Return Home</span>
+          </Link>
+          <Link to="/shop" className="btn-outline">
+            Explore Collection
           </Link>
         </div>
       </section>

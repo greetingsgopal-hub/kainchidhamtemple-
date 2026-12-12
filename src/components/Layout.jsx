@@ -1,25 +1,21 @@
-import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
-import TopUtilityBar from './TopUtilityBar';
+import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import ChecklistModal from './ChecklistModal';
+import CartDrawer from './CartDrawer';
+import SearchOverlay from './SearchOverlay';
 
 export default function Layout() {
-  const [checklistOpen, setChecklistOpen] = useState(false);
+  const location = useLocation();
 
   return (
-    <div className="min-h-screen flex flex-col bg-parchment text-charcoal">
-      <TopUtilityBar />
-      <Navbar onOpenChecklist={() => setChecklistOpen(true)} />
-
-      <main className="no-print flex-1">
-        <Outlet context={{ openChecklist: () => setChecklistOpen(true) }} />
+    <div className="min-h-screen flex flex-col bg-ivory text-earth">
+      <Navbar />
+      <main key={location.pathname} className="flex-1 animate-page-enter">
+        <Outlet />
       </main>
-
-      <Footer onOpenChecklist={() => setChecklistOpen(true)} />
-
-      <ChecklistModal isOpen={checklistOpen} onClose={() => setChecklistOpen(false)} />
+      <Footer />
+      <CartDrawer />
+      <SearchOverlay />
     </div>
   );
 }

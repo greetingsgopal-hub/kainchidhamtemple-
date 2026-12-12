@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
-import { SITE_META } from '../data/siteData';
+import { BRAND } from '../data/brand';
 
 export default function PageMeta({ title, description, path = '/', structuredData = null }) {
   useEffect(() => {
     const fullTitle = title
-      ? `${title} | ${SITE_META.brandName}`
-      : `${SITE_META.brandName} — Neem Karoli Baba Ashram Darshan & Travel`;
+      ? `${title} — ${BRAND.name}`
+      : `${BRAND.name} — ${BRAND.philosophy}`;
     document.title = fullTitle;
 
     if (description) {
@@ -18,7 +18,7 @@ export default function PageMeta({ title, description, path = '/', structuredDat
       metaDesc.setAttribute('content', description);
     }
 
-    const canonicalUrl = `${SITE_META.domain}${path === '/' ? '/' : path}`;
+    const canonicalUrl = `${BRAND.domain}${path === '/' ? '/' : path}`;
     let linkCanonical = document.querySelector('link[rel="canonical"]');
     if (!linkCanonical) {
       linkCanonical = document.createElement('link');
@@ -27,24 +27,20 @@ export default function PageMeta({ title, description, path = '/', structuredDat
     }
     linkCanonical.setAttribute('href', canonicalUrl);
 
-    const existingScript = document.getElementById('route-json-ld');
-    if (existingScript) {
-      existingScript.remove();
-    }
+    const existing = document.getElementById('route-structured-data');
+    if (existing) existing.remove();
 
     if (structuredData) {
       const script = document.createElement('script');
-      script.id = 'route-json-ld';
+      script.id = 'route-structured-data';
       script.type = 'application/ld+json';
       script.text = JSON.stringify(structuredData);
       document.head.appendChild(script);
     }
 
     return () => {
-      const cleanupScript = document.getElementById('route-json-ld');
-      if (cleanupScript) {
-        cleanupScript.remove();
-      }
+      const cleanup = document.getElementById('route-structured-data');
+      if (cleanup) cleanup.remove();
     };
   }, [title, description, path, structuredData]);
 

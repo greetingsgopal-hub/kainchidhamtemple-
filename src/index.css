@@ -5,73 +5,76 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAF8F5;
-    color: #1C1917;
+    background-color: #F7F0E5;
+    color: #39291F;
   }
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #FAF8F5;
-    color: #1C1917;
+    background-color: #F7F0E5;
+    color: #39291F;
     line-height: 1.65;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-editorial {
-    font-family: 'Lora', Georgia, serif;
-    letter-spacing: -0.015em;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.01em;
+    font-weight: 500;
   }
 }
 
 @layer components {
-  .editorial-card {
-    @apply bg-surface border border-border-warm rounded-xl shadow-subtle transition-colors duration-200;
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.2em] text-olive;
   }
 
-  .editorial-badge-deodar {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-deodar/10 text-deodar border border-deodar/20 px-3 py-1 text-xs font-medium;
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-earth text-ivory text-xs font-medium uppercase tracking-[0.16em] hover:bg-saffron transition-colors duration-300 ease-heritage focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-ivory;
   }
 
-  .editorial-badge-saffron {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-saffron-soft text-saffron border border-saffron/20 px-3 py-1 text-xs font-medium;
+  .btn-saffron {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-saffron text-white text-xs font-medium uppercase tracking-[0.16em] hover:bg-saffron-hover transition-colors duration-300 ease-heritage focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-ivory;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-earth/35 text-earth text-xs font-medium uppercase tracking-[0.16em] hover:border-earth hover:bg-earth hover:text-ivory transition-colors duration-300 ease-heritage focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2 focus-visible:ring-offset-ivory;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/60 text-white text-xs font-medium uppercase tracking-[0.16em] hover:bg-white hover:text-earth transition-colors duration-300 ease-heritage focus:outline-none focus-visible:ring-2 focus-visible:ring-white;
+  }
+
+  .editorial-image-wrap {
+    @apply relative overflow-hidden bg-ivory-deep;
+  }
+
+  .editorial-image {
+    @apply w-full h-full object-cover transition-transform duration-700 ease-heritage group-hover:scale-[1.03];
   }
 }
 
-/* Dedicated 1-page A4 print layout for the Kainchi Dham Pilgrim Checklist */
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 12mm 14mm;
+/* Subtle restrained fade-in for route transitions */
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
-
-  html,
-  body {
-    background: #FFFFFF !important;
-    color: #1C1917 !important;
-    font-size: 10pt !important;
-    line-height: 1.4 !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
 
-  .no-print {
-    display: none !important;
+.animate-page-enter {
+  animation: pageFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter {
+    animation: none;
   }
-
-  .print-only-sheet {
-    display: block !important;
-    position: static !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    border: none !important;
-    background: #FFFFFF !important;
-    page-break-inside: avoid;
-  }
-
-  .print-avoid-break {
-    break-inside: avoid;
-    page-break-inside: avoid;
+  .editorial-image {
+    transition: none;
   }
 }
